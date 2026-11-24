@@ -38,8 +38,8 @@ const PROJECTS = [
   {
     title: "Records Automation",
     url: "/projects/records-automation.html",
-    tags: "Apps Script · Google Sheets",
-    summary: "Keeping up to date records without manual intervention"
+    tags: "Apps Script · Google Sheets · Claude",
+    summary: "Keeping up to date records with minimal manual intervention"
   },
 
   /* Pi-hole wasn't in your menu, so it's switched off here.

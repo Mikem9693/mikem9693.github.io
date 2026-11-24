@@ -6,7 +6,7 @@
   <!-- 1. Hands-Off record keeping-->
   <title>Records Automation | Mike Morris</title>
   <!-- 2. Automating record keeping for my job search to allow for analysis and continuous improvement -->
-  <meta name="description" content="[Automating record keeping for my job search to allow for analysis and continuous improvement]">
+  <meta name="description" content="Automating record keeping for my job search to allow for analysis and continuous improvement">
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/styles.css">
   <link rel="stylesheet" href="/css/site.css">
@@ -32,27 +32,28 @@
   <main>
     <article>
       <!-- 3. Use the same tags as in site-data.js, so the menu and the page match. -->
-      <p class="label">Project · [Apps Script · Google Sheets]</p>
+      <p class="label">Project · Apps Script · Google Sheets · Claude</p>
       <!-- 4. The project name. Use the same wording as the <title> and site-data.js. -->
-      <h1>Records automation for job searching</h1>
+      <h1>Records automation</h1>
       <!-- 5. Optional: one sentence summing up the project. Can be the same as the summary in site-data.js. -->
-      <p class="standfirst">Record your job search <a href=https://github.com/Mikem9693/Application-Tracking-Toolkit/">Find it here</a></p>
+      <p class="standfirst">Record your job search</p>
+       <p><a href="https://github.com/Mikem9693/Application-Tracking-Toolkit">Find it here</a></p>
 
       <section>
         <h2>The Project</h2>
-        <p>Keeping a record of my job applications to allow for analysis and continuous improvement had previously meant a lot of manual tasks ensuring records were kept up to date as applications progress and new applications are submitted </p>
-        <p>I looked to automate as much of the process as possible to allow myself more time to focus on the applications rather than the housekeeping </p>
+        <p>Keeping a record of my job applications to allow for analysis and continuous improvement had previously meant a lot of manual tasks ensuring records were kept up to date as applications progress and new applications are submitted. </p>
+        <p>I looked to automate as much of the process as possible to allow myself more time to focus on the applications rather than the housekeeping. </p>
     </section>
 
       <section>
         <h2>My role</h2>
         <p>I treated the search as a delivery project with myself as the client. I mapped every step of an application and sorted each one into judgement (mine), drafting (Claude) or admin (automated). I wrote the AI instructions, built and scheduled the scripts, and placed review points wherever a mistake could reach an employer.</p>
-        <p>The first automation went live in March 2026 this used four premade CV variations and advised on which would be best suited to the job advertised. In September I redesigned the core step: instead of Claude choosing between four saved CVs, it now tailors a CV for every role.</p>
+        <p>I created the tracking spreadsheet in January 2026. The first automation went live in March 2026 this used four pre-made CV variations and advised on which would be best suited to the job advertised. In September I redesigned the core step: instead of Claude choosing between four saved CVs, it now tailors a CV for every role.</p>
       </section>
     
 
               <aside class="callout">
-          <p>Over 300 applications tracked, providing data to help tailor my job search </p>
+          <p>Over 400 applications tracked, providing data to help tailor my job search </p>
         </aside>
 
         <!--
@@ -84,7 +85,7 @@
 
       <section>
         <h2>What I built</h2>
-        <p>A job application workflow which tracks all applications requiring limited intervention</p>
+        <p>A workflow that tracks every application with very little manual input.</p>
         <dl class="highlights">
         <dt>An assessment that shows its working</dt>
         <dd>Claude compares each job description with my CV, qualifications, LinkedIn profile and achievements, then gives a percentage match. Above 55%, it explains the score and lists the matches and the gaps.</dd>
@@ -96,10 +97,10 @@
         <dd>A second script matches cover letters to applications by company name and records that one was sent.</dd>
         <dt>Self-updating status</dt>
         <dd>Daily scripts set new applications to "Waiting" and close any still waiting after 14 days. A status I have changed is never touched.</dd>
-        <dt>PDF only</dt>
+        <dt>Human review before any submission</dt>
         <dd>I review and amend every CV and letter, then export it to PDF. The match score stays in the source document and never reaches an employer.</dd>
       </dl>  
-        </ul>
+        </section>
 
 <figure class="project-figure">
   <img
@@ -114,16 +115,16 @@
   <section>
         <h2>The technical bit</h2>
         <dl class="highlights">
-          <dt>Why Claude? </dt>
-          <dd>Claude's project architecture allows for rules and context for a set project without impacting other projects</dd>
           <dt>How do you provide Claude with the job description? </dt>
-          <dd>Each job description is found online and then after a brief initial review I paste this into Claude within the project.</dd>
+          <dd>Each job description is found online, briefly reviewed by me and then pasted this Claude.</dd>
           <dt>How does the script identify newly generated CVs?</dt>
           <dd>Every 15 minutes, the script checks the CVs folder in Google Drive for files starting "Mike Morris CV - " and adds a tracker row for any CV the tracker doesn't already have.</dd>
-          <dt>How does the script identify and match cover letters</dt>
-          <dd>Every 15 minutes, it looks for a cover letter for the a matching company, added within 7 days of the application, and marks the "Cover Letter" column "Yes" or "No".</dd>
-          <dt>How do the job details get added to the tracker</dt>
+          <dt>How does the script identify and match cover letters?</dt>
+          <dd>Every 15 minutes, it looks for a cover letter for a matching company, added within 7 days of the application, and marks the "Cover Letter" column "Yes" or "No".</dd>
+          <dt>How do the job details get added to the tracker?</dt>
           <dd>The company name comes from the CV's file name, the job title and match score come from details saved inside the file (its Title and "Claude Match" properties).</dd>
+          <dt>How do you avoid duplicates?</dt>
+          <dd>Before adding a CV, the script checks the tracker's "CV Used" column for a link to the same Drive file, or for the same file name on a row dated within the last 7 days. A CV re-uploaded for the same company and job title updates the existing row instead of adding a new one.</dd>
         </dl>
       </section>
 
@@ -133,11 +134,11 @@
         <h2>Decisions that mattered</h2>
         <dl class="highlights">
           <dt>Rating threshold</dt>
-          <dd>55% - Low enough that borderline roles still reach me with the full reasoning, high enough to save tokens on clear mismatches. Set it higher and the AI would be making the edge-case calls.</dd>
+          <dd>55%: Low enough that borderline roles still reach me with the full reasoning, high enough to save tokens on clear mismatches. Set it higher and the AI would be making the edge-case calls.</dd>
           <dt>From choosing to tailoring</dt>
           <dd>Four saved CVs were quick, but each was a compromise. Tailoring adds a review step to every application, which I wanted anyway.</dd>
           <dt>No reference numbers</dt>
-          <dd>Providing each CV and Cover Letter with a unique identifier would make the record keeping more structured but the risk is that unrelated information would be included as part of my application with no context</dd>
+          <dd>Providing each CV and cover letter with a unique identifier would make the record keeping more structured but the risk is that unrelated information would be included as part of my application with no context.</dd>
         </dl>
       </section>
 
@@ -152,15 +153,14 @@
   <figcaption>Google Drive CVs folder</figcaption>
 </figure>
       
-      </section>
       <section>
         <h2>Outcome</h2>
         <!-- Measured results where you can: numbers, before and after, time saved. -->
         <dl class="highlights">
           <dt>400+ applications</dt>
-          <dd>Since January 2026 over 400 applications logged and tracked through the application process</dd>
-          <dt>Over half a day saved</dt>
-          <dd>Assuming 2 minutes per application for manual logging</dd>
+          <dd>Since January 2026 over 400 applications logged and tracked through the application process.</dd>
+          <dt>Over thirteen hours saved</dt>
+          <dd>Assuming 2 minutes per application for manual logging.</dd>
           <dt>A human checkpoint on everything</dt>
           <dd>Every CV and cover letter reviewed and amended by me before it was sent.</dd>
           <dt>A complete record</dt>
@@ -185,14 +185,26 @@
 
        <section>
         <h2>How I use this</h2>
-        <p>The record keeping allows me to build the data. The questions I address are the important bit::</p>
-        <ul>
-          <li>Which job titles have the best hit rate?</li>
-          <li>Which application channels do I perform best in?</li>
-          <li>Which pre-made CV performed best and for which roles?</li>
-          <li>What common themes exist?</li>
-          </ul>
+        <p>The record keeping allows me to build the data. Questioning the data has given some interesting outcomes:</p>
+        <dl class="highlights">
+          <dt>Do companies still ask for cover letters?</dt>
+          <dd>47% of all applications included the option of uploading a cover letter, which I always do when offered.</dd>
+          <dt>Do cover letters make a difference?</dt>
+          <dd>42% of interviews have come from applications with a cover letter included.</dd>
+          <dt>Has the change in process improved hit rate?</dt>
+          <dd>Yes. The new process is responsible for 33% of all progressions to interview despite accounting for slightly over 24% of all application.</dd>
+          </dl>
+                    <aside class="callout">
+          <p>The updated process is 1.5x more likely to result in an interview </p>
+        </aside>
+
+          <dl class="highlights">
+          <dt>Does the Claude matching work?</dt>
+          <dd>Mostly. The average rating for a role which progresses to interview is 74% compared to the overall application average of just above 70%. The floor is where Claude matching is worth most with only 3% of applications rated under 65% progressing.</dd>
+          </dl>
       </section>
+
+
 
       <!-- EXAMPLE: links to the code or the original project -->
       <aside class="callout">
