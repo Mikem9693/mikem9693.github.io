@@ -52,3 +52,17 @@ a {
   color: var(--muted);
   margin: 0 0 0.75rem;
 }
+
+
+/* ---------- Pipeline diagrams (records automation) ---------- */
+/* Wide versions on screens 700px and up, tall versions on phones. */
+.pipeline picture {
+  display: block;
+  margin-bottom: 2rem;
+}
+
+.pipeline img {
+  display: block;
+  width: 100%;
+  height: auto;
+}

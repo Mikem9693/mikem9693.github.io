@@ -3,85 +3,206 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- 1. The title shown in the browser tab and in search results. -->
-  <title>[Post title] | Mike Morris</title>
-  <!-- 2. One or two sentences. This is what LinkedIn and search engines show under your link. -->
-  <meta name="description" content="[One or two sentences that sell the post.]">
-   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <!-- 1. Hands-Off record keeping-->
+  <title>Records Automation | Mike Morris</title>
+  <!-- 2. Automating record keeping for my job search to allow for analysis and continuous improvement -->
+  <meta name="description" content="[Automating record keeping for my job search to allow for analysis and continuous improvement]">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/styles.css">
   <link rel="stylesheet" href="/css/site.css">
 </head>
+<!--
+  HOW TO PUBLISH THIS PROJECT
+  1. Save a copy of this file in projects/ with a lowercase-hyphenated name, e.g. power-bi-hub.html
+  2. Replace everything in [square brackets], including the <title> and description above.
+     Delete the example blocks you don't need.
+  3. Add an entry to PROJECTS in /js/site-data.js (title, url, tags, summary).
+  4. Check it in Live Server, then commit and push.
+
+  Still in progress? Use "What I'm building", "Intended outcome" and "What I'm learning",
+  and change them to "What I built", "Outcome" and "What I learned" when it's finished.
+-->
 <body class="article-page post">
-  <!-- Shared header: /js/site.js builds it from /js/site-data.js. The name link only shows if JavaScript fails. -->
+  <!-- Shared header: /js/site.js builds it from /js/site-data.js. Don't edit it here. -->
   <div id="site-header"><a class="journey-name" href="/">Mike Morris</a></div>
   <script src="/js/site-data.js"></script>
   <script src="/js/site.js"></script>
   <script src="/js/menu.js"></script>
-  </header>
 
   <main>
     <article>
-      <p class="label">Project</p>
-      <h1>Records automation</h1>
+      <!-- 3. Use the same tags as in site-data.js, so the menu and the page match. -->
+      <p class="label">Project · [Apps Script · Google Sheets]</p>
+      <!-- 4. The project name. Use the same wording as the <title> and site-data.js. -->
+      <h1>Records automation for job searching</h1>
+      <!-- 5. Optional: one sentence summing up the project. Can be the same as the summary in site-data.js. -->
+      <p class="standfirst">Record your job search <a href=https://github.com/Mikem9693/Application-Tracking-Toolkit/">Find it here</a></p>
 
       <section>
-        <h2>The challenge</h2>
-        <p>Applying to many roles at once meant a lot of records to keep. After each application I filled in the tracker by hand: the date, company, job title, match score and a link to the tailored CV. As the stages moved on, I kept each status up to date. This was repetitive and easy to forget, and roles that had gone quiet stayed marked as live. If the records are unreliable, you can’t tell what’s working: which sources, which CV versions, or where applications stall.</p>
-      </section>
+        <h2>The Project</h2>
+        <p>Keeping a record of my job applications to allow for analysis and continuous improvement had previously meant a lot of manual tasks ensuring records were kept up to date as applications progress and new applications are submitted </p>
+        <p>I looked to automate as much of the process as possible to allow myself more time to focus on the applications rather than the housekeeping </p>
+    </section>
 
       <section>
         <h2>My role</h2>
-        <p>I owned the whole thing as a personal project. Before building anything, I mapped my manual process step by step and chose to automate only the part that didn’t need my judgement, which was filling in the tracker. Writing the CVs stayed with me. I defined the rules, tested each version against real applications and decided how to handle edge cases. I used Claude (AI) to write and refine the Apps Script code.</p>
+        <p>I treated the search as a delivery project with myself as the client. I mapped every step of an application and sorted each one into judgement (mine), drafting (Claude) or admin (automated). I wrote the AI instructions, built and scheduled the scripts, and placed review points wherever a mistake could reach an employer.</p>
+        <p>The first automation went live in March 2026 this used four premade CV variations and advised on which would be best suited to the job advertised. In September I redesigned the core step: instead of Claude choosing between four saved CVs, it now tailors a CV for every role.</p>
       </section>
+    
+
+              <aside class="callout">
+          <p>Over 300 applications tracked, providing data to help tailor my job search </p>
+        </aside>
+
+        <!--
+  Records automation: pipeline diagrams
+  1. Copy all four SVGs into /images/:
+       records-pipeline-v1-wide.svg, records-pipeline-v2-wide.svg  (desktop)
+       records-pipeline-v1.svg,      records-pipeline-v2.svg       (phones)
+  2. Paste this <figure> into projects/records-automation.html where the
+     workflow image placeholder sits (after "The project").
+  3. Add the CSS at the bottom of this file to the end of /css/site.css.
+
+  How <picture> works: the browser checks each <source> in order and uses
+  the first one whose media query matches. If none match (a narrow phone),
+  it falls back to the <img>. The alt text on the <img> covers both.
+-->
+<figure class="pipeline">
+  <picture>
+    <source media="(min-width: 700px)" srcset="/images/records-pipeline-v1-wide.svg" width="760" height="378">
+    <img src="/images/records-pipeline-v1.svg" width="360" height="582"
+         alt="Version 1, to August 2026: I paste the job description, Claude scores the match and recommends one of four saved CVs, I decide whether to apply, apply with that CV and add the application to the tracker.">
+  </picture>
+  <picture>
+    <source media="(min-width: 700px)" srcset="/images/records-pipeline-v2-wide.svg" width="760" height="686">
+    <img src="/images/records-pipeline-v2.svg" width="360" height="1050"
+         alt="Version 2, from September 2026: I paste the job description, Claude scores the match, I decide whether to apply, Claude tailors a CV, a script logs it in the tracker every 15 minutes, and I review it and export to PDF. If a cover letter is needed, Claude drafts it, a script marks it as sent, and I rewrite it in my own voice. I apply with the PDFs, and a daily script sets the status to Waiting and closes it after 14 days without a reply.">
+  </picture>
+  <figcaption>From choosing a CV to tailoring one: who does what at each step</figcaption>
+</figure>
 
       <section>
         <h2>What I built</h2>
-        <p><b>A Google Sheets tracker with three automated layers:</b></p>
-  <dl class="highlights">
-<dt>Automatic logging (CV sync script):</dt> 
-<dd>Every 15 minutes, a script checks my CVs folder in Google Drive. For each new CV, it adds a tracker row with the date, the company (read from the file name), the job title and the AI match score (read from hidden properties inside the Word file), plus a link to the CV. It also marks whether a cover letter exists by checking a separate folder.</dd>
-<dt>AI as the data source:</dt> 
-<dd>When Claude rates a role and tailors my CV, it saves the job title and match score inside the file’s properties. That means the data arrives with the CV, and I don’t have to type it.</dd>
-<dt>Self-maintaining status (upkeep scripts):</dt>
-<dd> One script sets each application to Waiting, Ongoing or Closed based on the sift result, without overwriting anything I closed by hand. Another marks applications as unsuccessful after two weeks with no response, so the live pipeline stays accurate.</dd>
-<dt>Reporting:</dt>
-<dd> A totals tab calculates sift pass rate, hit rate, applications by source and interview conversion by CV version. This feeds a Looker Studio dashboard.</dd>
-  </dl>     
-</section>
+        <p>A job application workflow which tracks all applications requiring limited intervention</p>
+        <dl class="highlights">
+        <dt>An assessment that shows its working</dt>
+        <dd>Claude compares each job description with my CV, qualifications, LinkedIn profile and achievements, then gives a percentage match. Above 55%, it explains the score and lists the matches and the gaps.</dd>
+        <dt>Tailored CVs</dt>
+        <dd>On request, Claude builds a CV for the role from my most relevant examples, saved as "Mike Morris CV - [Company Name]".</dd>      
+        <dt>Automatic logging</dt>
+        <dd>Every 15 minutes, a script finds new CVs in Google Drive and adds them to the tracker with the date, company, job title and match score.</dd>
+        <dt>Cover letters tracked</dt>
+        <dd>A second script matches cover letters to applications by company name and records that one was sent.</dd>
+        <dt>Self-updating status</dt>
+        <dd>Daily scripts set new applications to "Waiting" and close any still waiting after 14 days. A status I have changed is never touched.</dd>
+        <dt>PDF only</dt>
+        <dd>I review and amend every CV and letter, then export it to PDF. The match score stays in the source document and never reaches an employer.</dd>
+      </dl>  
+        </ul>
 
+<figure class="project-figure">
+  <img
+    src="/images/application-tracker-anon.webp"
+    alt="Screenshot of application tracking spreadsheet"
+    width="1200"
+    height="675"
+    loading="lazy">
+  <figcaption>Application tracker in action</figcaption>
+</figure>
+
+  <section>
+        <h2>The technical bit</h2>
+        <dl class="highlights">
+          <dt>Why Claude? </dt>
+          <dd>Claude's project architecture allows for rules and context for a set project without impacting other projects</dd>
+          <dt>How do you provide Claude with the job description? </dt>
+          <dd>Each job description is found online and then after a brief initial review I paste this into Claude within the project.</dd>
+          <dt>How does the script identify newly generated CVs?</dt>
+          <dd>Every 15 minutes, the script checks the CVs folder in Google Drive for files starting "Mike Morris CV - " and adds a tracker row for any CV the tracker doesn't already have.</dd>
+          <dt>How does the script identify and match cover letters</dt>
+          <dd>Every 15 minutes, it looks for a cover letter for the a matching company, added within 7 days of the application, and marks the "Cover Letter" column "Yes" or "No".</dd>
+          <dt>How do the job details get added to the tracker</dt>
+          <dd>The company name comes from the CV's file name, the job title and match score come from details saved inside the file (its Title and "Claude Match" properties).</dd>
+        </dl>
+      </section>
+
+
+
+      <section>
+        <h2>Decisions that mattered</h2>
+        <dl class="highlights">
+          <dt>Rating threshold</dt>
+          <dd>55% - Low enough that borderline roles still reach me with the full reasoning, high enough to save tokens on clear mismatches. Set it higher and the AI would be making the edge-case calls.</dd>
+          <dt>From choosing to tailoring</dt>
+          <dd>Four saved CVs were quick, but each was a compromise. Tailoring adds a review step to every application, which I wanted anyway.</dd>
+          <dt>No reference numbers</dt>
+          <dd>Providing each CV and Cover Letter with a unique identifier would make the record keeping more structured but the risk is that unrelated information would be included as part of my application with no context</dd>
+        </dl>
+      </section>
+
+
+      <figure class="project-figure">
+  <img
+    src="/images/cv-folder-anonymised.webp"
+    alt="CV folder showing anonymised CVs"
+    width="1200"
+    height="675"
+    loading="lazy">
+  <figcaption>Google Drive CVs folder</figcaption>
+</figure>
+      
+      </section>
       <section>
         <h2>Outcome</h2>
-        <ul>
-        <li>Manual row entry replaced: a new application shows up in the tracker within 15 minutes of saving the CV.</li>
-        <li>No duplicate rows. Editing or re-uploading a CV doesn’t create a new entry, while a genuine repeat application to the same company does.</li>
-        <li>An active pipeline that clears itself of roles that have gone quiet.</li>
-        <li>A version of the tracker template published on GitHub after a data-protection review.</li>
-        <li>383 applications tracked in 2026</li>
-            </ul>
+        <!-- Measured results where you can: numbers, before and after, time saved. -->
+        <dl class="highlights">
+          <dt>400+ applications</dt>
+          <dd>Since January 2026 over 400 applications logged and tracked through the application process</dd>
+          <dt>Over half a day saved</dt>
+          <dd>Assuming 2 minutes per application for manual logging</dd>
+          <dt>A human checkpoint on everything</dt>
+          <dd>Every CV and cover letter reviewed and amended by me before it was sent.</dd>
+          <dt>A complete record</dt>
+          <dd>For every application: the tailored CV, the match score, the cover letter and the current status.</dd>
+          </dl>
       </section>
+
 
       <section>
-        <h2>What I learned</h2>
-          <dl class="highlights">
-<dt>Map the process before automating it:</dt>
-<dd>Listing my real steps showed that only one part needed automating. That kept the build small and quick.</dd>
-<dt>Real use exposes the edge cases:</dt>
-<dd>Applying to a comapny a second time showed the duplicate check was too strict. I changed it so a CV added more than seven days after an earlier one counts as a new application.</dd>
-<dt>Check where data ends up:</dt>
-<dd>I first considered storing the match score in the CV’s Title, but that could have appeared in the PDF a recruiter opens. I moved it to a custom property and exported a PDF to confirm nothing leaked.</dd>
-<dt>Test before going live:</dt> 
-<dd>A preview mode showed what the script would change before it changed anything.</dd>
-<dt>Naming conventions are a contract:</dt> 
-<dd>The automation depends on exact file names, tab names and column headers. Renaming a tab in the published template broke the script, which taught me to document every dependency.</dd>
-<dt>Never allow AI to overwrite a human decision</dt>
-<dd>Anything I set manually remains untouched.</dd>
-</dl>
+        <h2>Key Takeaways</h2>
+        <dl class="highlights">
+          <dt>Automate the admin, not the judgement</dt>
+          <dd>Mapping the process showed which steps to automate and which to protect.</dd>
+          <dt>Naming conventions are king</dt>
+          <dd>The file name links the AI to the scripts, so it must be applied consistently. It also lands in a recruiter's inbox, so it has to work for both.</dd>
+          <dt>Scripts that are safe to rerun</dt>
+          <dd>A scheduled job should change nothing when there is nothing new, and never overwrite a decision I have made.</dd>
+          <dt>Instructions are specifications</dt>
+          <dd>Asking for a score with its reasoning gave consistent answers I could check and challenge.</dd>
+        </dl>
       </section>
+
+       <section>
+        <h2>How I use this</h2>
+        <p>The record keeping allows me to build the data. The questions I address are the important bit::</p>
+        <ul>
+          <li>Which job titles have the best hit rate?</li>
+          <li>Which application channels do I perform best in?</li>
+          <li>Which pre-made CV performed best and for which roles?</li>
+          <li>What common themes exist?</li>
+          </ul>
+      </section>
+
+      <!-- EXAMPLE: links to the code or the original project -->
+      <aside class="callout">
+        <p><a href="https://github.com/Mikem9693/Application-Tracking-Toolkit">Set up your own tracking</a></p>
+      </aside>
+
+      <footer class="post-footer">
+        <p><a href="/projects/">← All projects</a></p>
+      </footer>
     </article>
   </main>
-
-  <footer>
-    <p>Find me on <a href="https://github.com/Mikem9693">GitHub</a></p>
-  </footer>
 </body>
 </html>
