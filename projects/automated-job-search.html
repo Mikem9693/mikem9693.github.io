@@ -44,6 +44,7 @@
         <p>After being made redundant, I was looking for several types of role across several job boards. Finding roles by hand was repetitive, the same role often turned up in more than one search, and it was hard to judge quickly which roles I should apply for.</p>
         <p>I was already utilising Claude to quickly asses a roles suitability. This project asked two questions: could the front of that process (finding, filtering and scoring) run as a system, and could I build real AI automation skills while doing it?</p>
         <p>I designed it as the front half of a job search system. The back half, recording what happens to each application, is Records automation, which I still use every day.</p>
+        <p><i>If you have reviewed my records automation page, this automation was build to run the original process which advised the most suitable CV from a bank of four.</i></p>
     </section>
 
     <figure class="project-figure">
@@ -56,45 +57,90 @@
   <figcaption>Overview of the entire automation pipeline</figcaption>
 </figure>
 
-
-   
-
       <section>
         <h2>My role</h2>
         <p>I ran this as a self-directed proof of concept and a way to learn AI automation hands-on. I defined the eight search profiles, the scoring approach, the 60% threshold and the salary and location filters, then built and tested the workflow in n8n myself. Once the concept was proven, I prepared it for public release, including the data-protection review, the README and the pipeline diagram.</p>
-        <p>This project follows the same main principleI always follow: automate the admin, not the judgement. The workflow never applied for anything. Every application still went through me</p>
-    
+        <p>This project follows the same main principle I always follow: automate the admin, not the judgement. The workflow never applied for anything. Every application still went through me</p>  
     </section>
+
+            <aside class="callout">
+          <p>Cheap checks ran on every role; pricier models only used once roles had been triaged</p>
+        </aside>
 
       <section>
         <h2>What I built</h2>
-        <p>[One-line description of the thing itself.]</p>
-        <ul>
-          <li>[Feature or component]</li>
-          <li>[Feature or component]</li>
-        </ul>
+        <p>A scheduled n8n workflow, built and tested as a proof of concept, that ran the front of the search from finding roles to a drafted cover letter.</p>
+        <dl class="highlights">
+         <dt>Find</dt> 
+         <dd>Searched eight role profiles in parallel on Welcome to the Jungle using Apify scrapers.</dd>
+         <dt>Clean</dt>
+         <dd>Merged the results into one list, removed duplicates and filtered against my target salary and location.</dd>
+         <dt>Score</dt>
+         <dd>Claude Haiku, a fast, low-cost model, compared each role with my CVs, background and achievements and gave it a match percentage.</dd>
+         <dt>Gate</dt>
+         <dd>Roles below 60% were logged and skipped so they were never processed again. Roles at 60% or above moved on.</dd>
+         <dt>Write</dt>
+         <dd>Claude Sonnet, a more powerful model, assessed each qualifying role in detail and drafted a tailored cover letter straight into Google Docs, ready for me to review.</dd>
+         <dt>Log</dt>
+         <dd>Results went to Google Sheets, on separate tabs for applications, processed roles and rejections.</dd>
+        </dl>
 
         <!-- EXAMPLE: callout for a key insight or decision -->
         <aside class="callout">
-          <p>[A decision or lesson worth pulling out.]</p>
+          <p>Formatting keeps the flow working. Every step has to hand the next one data it can read.</p>
         </aside>
 
-        <!-- EXAMPLE: screenshot. Put images in /images/ and always write alt text.
-             Check screenshots for personal data or network details before publishing. -->
-        <figure>
-          <img src="/images/[file-name].png" alt="[What the image shows]">
-          <figcaption>[Caption.]</figcaption>
-        </figure>
+<section>
+        <h2>The technical bit</h2>
+        <dl class="highlights">
+          <dt>When and where does it run?</dt>
+          <dd>n8n runs in Docker on my own PC, and a Schedule Trigger starts the workflow once a day at 6am. A storage volume keeps the workflow and its encrypted credentials safe whenever the container restarts.</dd>
+          <dt>How does it find jobs?</dt>
+          <dd>Eight Apify nodes, one per role profile, run the same Welcome to the Jungle scraper with a different search phrase. Each search is limited to full-time UK roles and returns the full job details, then a Merge node combines the eight results into one list.</dd>
+          <dt>How are duplicates removed?</dt>
+          <dd>An Edit Fields node keeps only the fields the later steps need, then a Remove Duplicates node drops any role with the same job board ID, so a role found by two searches is only scored once. Every role's ID is also logged to a Processed tab.</dd>
+          <dt>How does Claude score each role?</dt>
+          <dd>The system message holds everything that stays the same: my background, target roles, salary, location and what counts for or against a role. The prompt holds only the job itself. Haiku replies in JSON with a suitability score, apply or skip, the top three gaps and strengths, and a short summary.</dd>
+          <dt>How does n8n read Claude's answer?</dt>
+          <dd>Claude sometimes wraps its JSON in code fences, so a three-line JavaScript Code node strips them and turns the reply into fields the next node can use. The same code runs after each Claude step that returns JSON.</dd>
+          <dt>How is the cover letter created and logged?</dt>
+          <dd>An IF node sends roles scoring 60 or more on to the cover letter steps. Two Google Docs nodes then create a document named with the role's ID, company, job title and date, and insert Claude's letter. The Applications tab stores a link to it, built from the document's ID.</dd>     
+        </dl>
       </section>
 
       <section>
-        <h2>Outcome</h2>
-        <!-- Measured results where you can: numbers, before and after, time saved. -->
-        <ul>
-          <li>[Result]</li>
-          <li>[Result]</li>
-        </ul>
+        <h2>Decisions that mattered</h2>
+        <dl class="highlights">
+          <dt>Model choice</dt>
+          <dd>Initially the automation was planned around a single model. This worked but it was expensive. Allowing triage to be completed by a less powerful model meant costs could be allocated more comfortably to the writing.</dd>
+          <dt>The gating figure</dt>
+          <dd>This varies slightly from my records automation where the gate is 55%. This is due to the automation processing at a much higher volume. </dd>
+          <dt>Iterations</dt>
+          <dd>The first version was built deliberately narrow. One job role and one job board. Once this worked I started building out from there and refining as I went. </dd>
+        </dl>
       </section>
+
+
+        <figure>
+          <img src="/images/job-search-shortlist-anonymised.webp" alt="Triaged roles resulting in less than 60% match">
+          <figcaption>Roles rated less than 60% match (anonymised)</figcaption>
+        </figure>
+      </section>
+
+    <section>
+        <h2>Outcome</h2>
+        <dl class="highlights">
+          <dt>The concept worked</dt>
+          <dd>The full pipeline ran from start to finish, from searching to a drafted cover letter, with no manual steps in between.</dd>
+          <dt>Affordable</dt>
+          <dd>Scoring a role with Haiku cost about $0.0005, and the more expensive model only ran on roles that qualified.</dd>
+          <dt>Skills gained</dt>
+          <dd>Practical experience of workflow orchestration, API integration, AI model selection and prompt design.</dd>
+          <dt>Functional and ready</dt>
+          <dd>Once the concept was proven and the learning done, I switched the workflow off. It is published as a public GitHub repository with a README, a pipeline diagram and setup steps, so others can adapt it.</dd>
+        </dl>
+      </section>
+
 
       <section>
         <h2>What I learned</h2>
