@@ -20,7 +20,18 @@ const POSTS = [
     category: "Thinkpiece",                      // Thinkpiece, Delivery or Learning log
     standfirst: "A protest that shook the world became the go-to name for those we consider behind the times."
   },
+
+    {
+  title: "The unknown unknowns of AI",
+  url: "/writing/ai-unknown-unknowns.html",
+  date: "2026-11-27",
+  category: "Thinkpiece",
+  standfirst: "What happens when we automate the work that teaches us what we don’t know?"
+}
 ];
+
+
+
 
 const PROJECTS = [
   {
@@ -30,8 +41,8 @@ const PROJECTS = [
     summary: "Making Red Alert 1 playable on browser"
   },
   {
-    title: "Job Search Automation",
-    url: "/projects/job-search-automation.html",
+    title: "Automated Job Search",
+    url: "/projects/automated-job-search.html",
     tags: "n8n · AI workflows",
     summary: "Automating my job search using AI."
   },
@@ -41,6 +52,7 @@ const PROJECTS = [
     tags: "Apps Script · Google Sheets · Claude",
     summary: "Keeping up to date records with minimal manual intervention"
   },
+
 
   /* Pi-hole wasn't in your menu, so it's switched off here.
      When the page fixes are done, delete the slash-star line above

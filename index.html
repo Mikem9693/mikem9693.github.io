@@ -15,33 +15,14 @@
 </head>
 <body class="journey-page">
 
-  <header class="site-header">
-    <a class="journey-name" href="#intro">Mike Morris</a>
-    <nav class="site-nav" aria-label="Site">
-         <details class="nav-menu">
-        <summary>My Thoughts</summary>
-        <ul>
-          <li><a href="Writings/Luddites.html"><span>Luddites - Tragedy and Warnings</span><span class="label">Thinkpiece · [DD Mon YYYY]</span></a></li>
-          <li><a href="writing/[post-2].html"><span>[Second post title]</span><span class="label">Delivery · [DD Mon YYYY]</span></a></li>
-          <li><a href="writing/[post-3].html"><span>[Third post title]</span><span class="label">Learning log · [DD Mon YYYY]</span></a></li>
-          <li><a class="nav-menu-all" href="writing/index.html">All posts →</a></li>
-        </ul>
-      </details>
-       <details class="nav-menu">
-        <summary>Projects</summary>
-        <ul>
-          <li><a href="projects/classic-rts.html"><span>Red Alert Browser Port</span><span class="label">WebAssembly · AI delivery</span></a></li>
-          <li><a href="projects/Job-Search-Automation.html"><span>Job Search Automation</span><span class="label">n8n · AI workflows</span></a></li>
-          <li><a href="projects/records-automation.html"><span>Records Automation</span><span class="label">Apps Script · Google Sheets</span></a></li>
-          <li><a class="nav-menu-all" href="projects/index.html">All projects →</a></li>
-        </ul>
-      </details>
-      <a href="https://github.com/Mikem9693">GitHub ↗</a>
-      <a href="https://www.linkedin.com/in/mike-morris-5a3879b5/">LinkedIn ↗</a>
-    </nav>
-    <!-- Hidden from view, but screen readers still announce it when the page turns. -->
-    <p class="visually-hidden" id="journey-counter" aria-live="polite"></p>
-  </header>
+ <!-- Shared header: /js/site.js builds it from /js/site-data.js. The name link only shows if JavaScript fails. -->
+  <div id="site-header"><a class="journey-name" href="/">Mike Morris</a></div>
+  <script src="/js/site-data.js"></script>
+  <script src="/js/site.js"></script>
+
+  <!-- Hidden from view, but screen readers still announce it when the page turns.
+       It sits outside the placeholder because site.js replaces the placeholder entirely. -->
+  <p class="visually-hidden" id="journey-counter" aria-live="polite"></p>
 
   <main>
     <!-- The viewport is the "window" you look through. The track holds every page side by side
@@ -366,7 +347,7 @@
           <div class="role-meta">
             <p class="role-year" aria-hidden="true">2026</p>
             <h2 id="role-2026-title">Founder & Product lead</h2>
-            <p class="role-org"><a href="https://www.3pmfootball.pro">Stealth</a></p>
+            <!--<p class="role-org"><a href="https://www.3pmfootball.pro">Stealth</a></p> -->
             <p class="role-dates">Mar 2026 - Present</p>
             <ul class="skills" aria-label="Skills used in this role">
               <li>Product strategy</li>
@@ -411,7 +392,7 @@
               <dl class="more-list">
                 <dt><a href="/projects/classic-rts.html">Red Alert in the browser</a></dt>
                 <dd>A browser port of Command &amp; Conquer: Red Alert (1996), delivered through phase gates with an AI coding assistant as the engineer.</dd>
-                <dt><a href="/projects/job-search-automation.html">Job search automation</a></dt>
+                <dt><dt><a href="/projects/automated-job-search.html">Job search automation</a></dt>
                 <dd>An n8n pipeline where a low-cost AI model scores every role and only roles above 60% go to a stronger model to draft a cover letter.</dd>
                 <dt><a href="projects/records-automation.html">Records automation</a></dt>
                 <dd>A Google Sheets tracker that logs each application automatically and keeps its own status up to date.</dd>
