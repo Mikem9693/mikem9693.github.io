@@ -3,12 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Replace every [square bracket] below. Title and description: same words in
-       <title>, og:title and the two description tags. Delete the noindex line to publish. -->
+  <!--
+    HOW TO PUBLISH A PROJECT (delete this comment from your copy)
+    1. Save a copy of this file in projects/ with a lowercase-hyphenated name, e.g. power-bi-hub.html
+    2. Replace everything in [square brackets]. Use the same project name in <title>, og:title,
+       the <h1> and site-data.js, and the same words in both description tags.
+    3. Delete the noindex line when the page is ready.
+    4. Add an entry to PROJECTS in /js/site-data.js (title, url, tags, summary), and link it
+       from the homepage More page ("What I've built") if wanted.
+    5. Delete the optional sections and example blocks you don't need, and every
+       comment marked "delete".
+    6. Image files: lowercase-hyphenated .webp in /images/. Check screenshots for personal
+       data or network details.
+    7. Check it in Live Server, then commit and push.
+
+    Still in progress? Use "What I'm building", "Intended outcome" and "What I'm learning",
+    and change them to "What I built", "Outcome" and "What I learned" when it's finished.
+  -->
   <title>[Project name] | Mike Morris</title>
   <meta name="description" content="[One or two sentences: what you built and why it matters.]">
   <link rel="canonical" href="https://mikem9693.github.io/projects/[file-name].html">
-  <meta name="robots" content="noindex">  <!-- template: never publish this file as a page -->
+  <meta name="robots" content="noindex">  <!-- delete this line when the page is ready -->
 
   <!-- Link previews (LinkedIn, Slack, WhatsApp, X). Preview bots don't run JavaScript,
        so these stay hand-written. Image: full https:// address, 1200 x 630 PNG or JPG. -->
@@ -32,17 +47,6 @@
   <link rel="stylesheet" href="/css/styles.css">
   <link rel="stylesheet" href="/css/site.css">
 </head>
-<!--
-  HOW TO PUBLISH THIS PROJECT
-  1. Save a copy of this file in projects/ with a lowercase-hyphenated name, e.g. power-bi-hub.html
-  2. Replace everything in [square brackets], including the <title> and description above.
-     Delete the example blocks you don't need.
-  3. Add an entry to PROJECTS in /js/site-data.js (title, url, tags, summary).
-  4. Check it in Live Server, then commit and push.
-
-  Still in progress? Use "What I'm building", "Intended outcome" and "What I'm learning",
-  and change them to "What I built", "Outcome" and "What I learned" when it's finished.
--->
 <body class="article-page post">
   <!-- Shared header: /js/site.js builds it from /js/site-data.js. Don't edit it here. -->
   <div id="site-header"><a class="journey-name" href="/">Mike Morris</a></div>
@@ -52,15 +56,14 @@
 
   <main>
     <article>
-      <!-- 3. Use the same tags as in site-data.js, so the menu and the page match. -->
-      <p class="label">Project · [Tool · Tool]</p>
-      <!-- 4. The project name. Use the same wording as the <title> and site-data.js. -->
+      <!-- delete: use the same tags as in site-data.js, so the menu and the page match. -->
+      <p class="label">Project · [Tool] · [Tool]</p>
       <h1>[Project name]</h1>
-      <!-- 5. Optional: one sentence summing up the project. Can be the same as the summary in site-data.js. -->
+      <!-- delete: one sentence summing up the project, ending with a full stop. -->
       <p class="standfirst">[One-sentence summary.]</p>
 
       <section>
-        <h2>The challenge</h2>
+        <h2>The project</h2>
         <p>[What problem existed, and why it was worth solving.]</p>
       </section>
 
@@ -72,31 +75,58 @@
       <section>
         <h2>What I built</h2>
         <p>[One-line description of the thing itself.]</p>
-        <ul>
-          <li>[Feature or component]</li>
-          <li>[Feature or component]</li>
-        </ul>
+        <dl class="highlights">
+          <dt>[Feature or component]</dt>
+          <dd>[What it does, in one or two sentences.]</dd>
+          <dt>[Feature or component]</dt>
+          <dd>[What it does, in one or two sentences.]</dd>
+        </dl>
 
-        <!-- EXAMPLE: callout for a key insight or decision -->
+        <!-- EXAMPLE (delete if not needed): callout for a key insight or decision -->
         <aside class="callout">
           <p>[A decision or lesson worth pulling out.]</p>
         </aside>
+      </section>
 
-        <!-- EXAMPLE: screenshot. Put images in /images/ and always write alt text.
-             Check screenshots for personal data or network details before publishing. -->
-        <figure>
-          <img src="/images/[file-name].png" alt="[What the image shows]">
-          <figcaption>[Caption.]</figcaption>
-        </figure>
+      <!-- EXAMPLE (delete if not needed): screenshot. Always write alt text, and keep
+           width and height so the page doesn't jump while the image loads. -->
+      <figure class="project-figure">
+        <img
+          src="/images/[file-name].webp"
+          alt="[What the image shows]"
+          width="1200"
+          height="675"
+          loading="lazy">
+        <figcaption>[Caption]</figcaption>
+      </figure>
+
+      <!-- OPTIONAL (delete if not needed) -->
+      <section>
+        <h2>The technical bit</h2>
+        <dl class="highlights">
+          <dt>[Question a technical reader would ask?]</dt>
+          <dd>[Answer.]</dd>
+        </dl>
+      </section>
+
+      <!-- OPTIONAL (delete if not needed) -->
+      <section>
+        <h2>Decisions that mattered</h2>
+        <dl class="highlights">
+          <dt>[Decision]</dt>
+          <dd>[What you chose, and why.]</dd>
+        </dl>
       </section>
 
       <section>
         <h2>Outcome</h2>
-        <!-- Measured results where you can: numbers, before and after, time saved. -->
-        <ul>
-          <li>[Result]</li>
-          <li>[Result]</li>
-        </ul>
+        <!-- delete: lead with a number where you can: before and after, time or money saved. -->
+        <dl class="highlights">
+          <dt>[Result, ideally a number]</dt>
+          <dd>[What it means.]</dd>
+          <dt>[Result]</dt>
+          <dd>[What it means.]</dd>
+        </dl>
       </section>
 
       <section>
@@ -112,13 +142,12 @@
       <section>
         <h2>Next steps</h2>
         <ul>
-          <li>[What you'll do next]</li>
+          <li>[What you'll do next, ending with a full stop.]</li>
         </ul>
       </section>
 
-      <!-- EXAMPLE: links to the code or the original project -->
       <aside class="callout">
-        <p><a href="[https://github.com/Mikem9693/repo-name]">[See the code on GitHub]</a></p>
+        <p><a href="https://github.com/Mikem9693/[repo-name]">See the code on GitHub</a></p>
       </aside>
 
       <footer class="post-footer">

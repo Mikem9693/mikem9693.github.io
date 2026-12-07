@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Automated Job Search | Mike Morris</title>
+  <title>Automated job search | Mike Morris</title>
   <meta name="description" content="An n8n pipeline that found, de-duplicated and scored job adverts with Claude, then drafted cover letters only for roles above a 60% match.">
   <link rel="canonical" href="https://mikem9693.github.io/projects/automated-job-search.html">
 
@@ -12,7 +12,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Mike Morris">
   <meta property="og:locale" content="en_GB">
-  <meta property="og:title" content="Automated Job Search">
+  <meta property="og:title" content="Automated job search">
   <meta property="og:description" content="An n8n pipeline that found, de-duplicated and scored job adverts with Claude, then drafted cover letters only for roles above a 60% match.">
   <meta property="og:url" content="https://mikem9693.github.io/projects/automated-job-search.html">
   <meta property="og:image" content="https://mikem9693.github.io/images/og-default.png">
@@ -29,17 +29,6 @@
   <link rel="stylesheet" href="/css/styles.css">
   <link rel="stylesheet" href="/css/site.css">
 </head>
-<!--
-  HOW TO PUBLISH THIS PROJECT
-  1. Save a copy of this file in projects/ with a lowercase-hyphenated name, e.g. power-bi-hub.html
-  2. Replace everything in [square brackets], including the <title> and description above.
-     Delete the example blocks you don't need.
-  3. Add an entry to PROJECTS in /js/site-data.js (title, url, tags, summary).
-  4. Check it in Live Server, then commit and push.
-
-  Still in progress? Use "What I'm building", "Intended outcome" and "What I'm learning",
-  and change them to "What I built", "Outcome" and "What I learned" when it's finished.
--->
 <body class="article-page post">
   <!-- Shared header: /js/site.js builds it from /js/site-data.js. Don't edit it here. -->
   <div id="site-header"><a class="journey-name" href="/">Mike Morris</a></div>
@@ -49,66 +38,63 @@
 
   <main>
     <article>
-      <!-- 3. Use the same tags as in site-data.js, so the menu and the page match. -->
       <p class="label">Project · n8n · Apify</p>
-      <!-- 4. The project name. Use the same wording as the <title> and site-data.js. -->
-      <h1>Automated Job Searching </h1>
-      <!-- 5. Optional: one sentence summing up the project. Can be the same as the summary in site-data.js. -->
+      <h1>Automated job search</h1>
       <p class="standfirst">A proof of concept and learning exercise: could finding and triaging roles run automatically?</p>
       <p><a href="https://github.com/Mikem9693/job-search-automation">Find it here</a></p>
 
       <section>
         <h2>The project</h2>
         <p>After being made redundant, I was looking for several types of role across several job boards. Finding roles by hand was repetitive, the same role often turned up in more than one search, and it was hard to judge quickly which roles I should apply for.</p>
-        <p>I was already utilising Claude to quickly asses a role's suitability. This project asked two questions: could the front of that process (finding, filtering and scoring) run as a system, and could I build real AI automation skills while doing it?</p>
-        <p>I designed it as the front half of a job search system. The back half, recording what happens to each application, is Records automation, which I still use every day.</p>
-        <p><i>If you have reviewed my records automation page, this automation was built to run the original process which advised the most suitable CV from a bank of four.</i></p>
-    </section>
+        <p>I was already using Claude to assess a role's suitability quickly. This project asked two questions: could the front of that process (finding, filtering and scoring) run as a system, and could I build real AI automation skills while doing it?</p>
+        <p>I designed it as the front half of a job search system. The back half, recording what happens to each application, is my <a href="/projects/records-automation.html">records automation</a> project, which I still use every day.</p>
+        <p><em>If you have read my records automation page: this workflow was built for its original process, in which Claude recommended the most suitable of four saved CVs.</em></p>
+      </section>
 
-    <figure class="project-figure">
-  <img
-    src="/images/n8n-automation-pipeline.webp"
-    alt="Automation pipeline showing 8 Apify nodes representing different search criteria"
-    width="1200"
-    height="675"
-    loading="lazy">
-  <figcaption>Overview of the entire automation pipeline</figcaption>
-</figure>
+      <figure class="project-figure">
+        <img
+          src="/images/n8n-automation-pipeline.webp"
+          alt="n8n workflow showing eight Apify nodes, one for each search profile, feeding into the rest of the pipeline"
+          width="1200"
+          height="675"
+          loading="lazy">
+        <figcaption>Overview of the entire automation pipeline</figcaption>
+      </figure>
 
       <section>
         <h2>My role</h2>
         <p>I ran this as a self-directed proof of concept and a way to learn AI automation hands-on. I defined the eight search profiles, the scoring approach, the 60% threshold and the salary and location filters, then built and tested the workflow in n8n myself. Once the concept was proven, I prepared it for public release, including the data-protection review, the README and the pipeline diagram.</p>
-        <p>This project follows the same main principle I always follow: automate the admin, not the judgement. The workflow never applied for anything. Every application still went through me</p>  
-    </section>
+        <p>This project follows the principle I always work to: automate the admin, not the judgement. The workflow never applied for anything. Every application still went through me.</p>
+      </section>
 
-            <aside class="callout">
-          <p>Cheap checks ran on every role; pricier models only used once roles had been triaged</p>
-        </aside>
+      <aside class="callout">
+        <p>Cheap checks ran on every role; the pricier model only ran on roles that passed triage.</p>
+      </aside>
 
       <section>
         <h2>What I built</h2>
-        <p>A scheduled n8n workflow, built and tested as a proof of concept, that ran the front of the search from finding roles to a drafted cover letter.</p>
+        <p>A scheduled n8n workflow, built and tested as a proof of concept, that ran the front of the search, from finding roles to a drafted cover letter.</p>
         <dl class="highlights">
-         <dt>Find</dt> 
-         <dd>Searched eight role profiles in parallel on Welcome to the Jungle using Apify scrapers.</dd>
-         <dt>Clean</dt>
-         <dd>Merged the results into one list, removed duplicates and filtered against my target salary and location.</dd>
-         <dt>Score</dt>
-         <dd>Claude Haiku, a fast, low-cost model, compared each role with my CVs, background and achievements and gave it a match percentage.</dd>
-         <dt>Gate</dt>
-         <dd>Roles below 60% were logged and skipped so they were never processed again. Roles at 60% or above moved on.</dd>
-         <dt>Write</dt>
-         <dd>Claude Sonnet, a more powerful model, assessed each qualifying role in detail and drafted a tailored cover letter straight into Google Docs, ready for me to review.</dd>
-         <dt>Log</dt>
-         <dd>Results went to Google Sheets, on separate tabs for applications, processed roles and rejections.</dd>
+          <dt>Find</dt>
+          <dd>Searched eight role profiles in parallel on Welcome to the Jungle using Apify scrapers.</dd>
+          <dt>Clean</dt>
+          <dd>Merged the results into one list, removed duplicates and filtered against my target salary and location.</dd>
+          <dt>Score</dt>
+          <dd>Claude Haiku, a fast, low-cost model, compared each role with my CVs, background and achievements and gave it a match percentage.</dd>
+          <dt>Gate</dt>
+          <dd>Roles below 60% were logged and skipped so they were never processed again. Roles at 60% or above moved on.</dd>
+          <dt>Write</dt>
+          <dd>Claude Sonnet, a more powerful model, assessed each qualifying role in detail and drafted a tailored cover letter straight into Google Docs, ready for me to review.</dd>
+          <dt>Log</dt>
+          <dd>Results went to Google Sheets, on separate tabs for applications, processed roles and rejections.</dd>
         </dl>
 
-        <!-- EXAMPLE: callout for a key insight or decision -->
         <aside class="callout">
           <p>Formatting keeps the flow working. Every step has to hand the next one data it can read.</p>
         </aside>
+      </section>
 
-<section>
+      <section>
         <h2>The technical bit</h2>
         <dl class="highlights">
           <dt>When and where does it run?</dt>
@@ -122,68 +108,50 @@
           <dt>How does n8n read Claude's answer?</dt>
           <dd>Claude sometimes wraps its JSON in code fences, so a three-line JavaScript Code node strips them and turns the reply into fields the next node can use. The same code runs after each Claude step that returns JSON.</dd>
           <dt>How is the cover letter created and logged?</dt>
-          <dd>An IF node sends roles scoring 60 or more on to the cover letter steps. Two Google Docs nodes then create a document named with the role's ID, company, job title and date, and insert Claude's letter. The Applications tab stores a link to it, built from the document's ID.</dd>     
+          <dd>An IF node sends roles scoring 60 or more on to the cover letter steps. Two Google Docs nodes then create a document named with the role's ID, company, job title and date, and insert Claude's letter. The Applications tab stores a link to it, built from the document's ID.</dd>
         </dl>
       </section>
 
-         <figure>
-          <img src="/images/job-search-passes.webp" alt=Triaged roles resulting in more than 60% match">
-          <figcaption>Roles rated higher than 60% match (anonymised)</figcaption>
-        </figure>
+      <figure class="project-figure">
+        <img src="/images/job-search-passes.webp" alt="Anonymised list of triaged roles that scored 60% or more">
+        <figcaption>Roles scoring 60% or more (anonymised)</figcaption>
+      </figure>
 
       <section>
         <h2>Decisions that mattered</h2>
         <dl class="highlights">
           <dt>Model choice</dt>
-          <dd>Initially the automation was planned around a single model. This worked but it was expensive. Allowing triage to be completed by a less powerful model meant costs could be allocated more comfortably to the writing.</dd>
+          <dd>I first planned the automation around a single model. This worked, but it was expensive. Handing triage to a less powerful, cheaper model left more of the budget for the writing.</dd>
           <dt>The gating figure</dt>
-          <dd>This varies slightly from my records automation where the gate is 55%. This is due to the automation processing at a much higher volume. </dd>
+          <dd>The gate is 60%, slightly higher than the 55% in my records automation, because this workflow processed a much higher volume of roles.</dd>
           <dt>Iterations</dt>
-          <dd>The first version was built deliberately narrow. One job role and one job board. Once this worked I started building out from there and refining as I went. </dd>
+          <dd>The first version was deliberately narrow: one job role and one job board. Once that worked, I built out from there, refining as I went.</dd>
         </dl>
       </section>
 
+      <figure class="project-figure">
+        <img src="/images/job-search-shortlist-anonymised.webp" alt="Anonymised list of triaged roles that scored below 60%">
+        <figcaption>Roles scoring below 60% (anonymised)</figcaption>
+      </figure>
 
-        <figure>
-          <img src="/images/job-search-shortlist-anonymised.webp" alt="Triaged roles resulting in less than 60% match">
-          <figcaption>Roles rated less than 60% match (anonymised)</figcaption>
-        </figure>
-      
-    <section>
+      <section>
         <h2>Outcome</h2>
         <dl class="highlights">
+          <dt>About $0.0005 per role scored</dt>
+          <dd>Scoring a role with Haiku cost about $0.0005, and the more expensive model only ran on roles that qualified.</dd>
           <dt>The concept worked</dt>
           <dd>The full pipeline ran from start to finish, from searching to a drafted cover letter, with no manual steps in between.</dd>
-          <dt>Affordable</dt>
-          <dd>Scoring a role with Haiku cost about $0.0005, and the more expensive model only ran on roles that qualified.</dd>
           <dt>Skills gained</dt>
           <dd>Practical experience of workflow orchestration, API integration, AI model selection and prompt design.</dd>
-          <dt>Functional and ready</dt>
+          <dt>Open source and reusable</dt>
           <dd>Once the concept was proven and the learning done, I switched the workflow off. It is published as a public GitHub repository with a README, a pipeline diagram and setup steps, so others can adapt it.</dd>
         </dl>
       </section>
 
+      <!-- Still to write: What I learned and Next steps (see projects/project-template.html). -->
 
-     <!---- <section>
-        <h2>What I learned</h2>
-        <dl class="highlights">
-          <dt>[Topic]</dt>
-          <dd>[What you learned and how you'll use it.]</dd>
-          <dt>[Topic]</dt>
-          <dd>[What you learned and how you'll use it.]</dd>
-        </dl>
-      </section> 
-
-      <section>
-        <h2>Next steps</h2>
-        <ul>
-          <li>[What you'll do next]</li>
-        </ul>
-      </section>   -->
-
-      <!-- EXAMPLE: links to the code or the original project -->
       <aside class="callout">
-        <p><a href="[https://github.com/Mikem9693/repo-name]">See the code on GitHub</a></p>
+        <p><a href="https://github.com/Mikem9693/job-search-automation">See the code on GitHub</a></p>
       </aside>
 
       <footer class="post-footer">

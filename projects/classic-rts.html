@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Classic RTS: Red Alert 1 in browser | Mike Morris</title>
+  <title>Classic RTS: Red Alert 1 in the browser | Mike Morris</title>
   <meta name="description" content="Red Alert (1996) playable in the browser, built from the open-source Vanilla Conquer engine with an AI coding assistant as the engineer and me as delivery lead.">
   <link rel="canonical" href="https://mikem9693.github.io/projects/classic-rts.html">
 
@@ -29,17 +29,6 @@
   <link rel="stylesheet" href="/css/styles.css">
   <link rel="stylesheet" href="/css/site.css">
 </head>
-<!--
-  HOW TO PUBLISH THIS PROJECT
-  1. Save a copy of this file in projects/ with a lowercase-hyphenated name, e.g. power-bi-hub.html
-  2. Replace everything in [square brackets], including the <title> and description above.
-     Delete the example blocks you don't need.
-  3. Add an entry to PROJECTS in /js/site-data.js (title, url, tags, summary).
-  4. Check it in Live Server, then commit and push.
-
-  Still in progress? Use "What I'm building", "Intended outcome" and "What I'm learning",
-  and change them to "What I built", "Outcome" and "What I learned" when it's finished.
--->
 <body class="article-page post">
   <!-- Shared header: /js/site.js builds it from /js/site-data.js. Don't edit it here. -->
   <div id="site-header"><a class="journey-name" href="/">Mike Morris</a></div>
@@ -49,119 +38,110 @@
 
   <main>
     <article>
-      <!-- 3. Use the same tags as in site-data.js, so the menu and the page match. -->
       <p class="label">Project · WebAssembly · Agentic AI</p>
-      <!-- 4. The project name. Use the same wording as the <title> and site-data.js. -->
-      <h1>Classic RTS: Red Alert 1 in browser</h1>
-      <!-- 5. Optional: one sentence summing up the project. Can be the same as the summary in site-data.js. -->
-      <p class="standfirst">An unofficial browser version of Red Alert. <a href="https://classic-rts.pages.dev/">Play it here</a></p>
+      <h1>Classic RTS: Red Alert 1 in the browser</h1>
+      <p class="standfirst">An unofficial browser version of Red Alert. <a href="https://classic-rts.pages.dev/">Play it here</a>.</p>
 
       <section>
-        <h2>The Project</h2>
-        <p>Red Alert is a game I remember fondly from my childhood, EA releasing it as freeware in 2008 made it an ideal learning project. </p>
-        <p>Browser versions of Red Alert existed already,so I tested two. The first used DOS emulation and stuttered badly. The second ran the engine in browser directly but any switch away from the game froze the tab. I traced the freeze to the original code which assumed control of the whole machine and waits inside its own loops, never handing control back to the browser. </p>
-        <p>This presented the fist test of viability and became the first acceptance test: switching tabs, resizing the window or opening dev tools must not freeze the game.</p>
+        <h2>The project</h2>
+        <p>Red Alert is a game I remember fondly from my childhood, and EA's release of it as freeware in 2008 made it an ideal learning project.</p>
+        <p>Browser versions of Red Alert already existed, so I tested two. The first used DOS emulation and stuttered badly. The second ran the engine directly in the browser, but switching away from the game froze the tab. I traced the freeze to the original code, which assumed it had the whole machine to itself and waited inside its own loops, never handing control back to the browser.</p>
+        <p>Fixing this became the first test of viability and the first acceptance test: switching tabs, resizing the window or opening developer tools must not freeze the game.</p>
       </section>
 
-<figure class="project-figure">
-  <img
-    src="/images/classic-rts-loading-page.webp"
-    alt="Classic Red Alert Start screen"
-    width="1200"
-    height="675"
-    loading="lazy">
-  <figcaption>Classic Red Alert start screen</figcaption>
-</figure>
+      <figure class="project-figure">
+        <img
+          src="/images/classic-rts-loading-page.webp"
+          alt="Red Alert start screen running in a browser tab"
+          width="1200"
+          height="675">
+        <figcaption>Classic Red Alert start screen</figcaption>
+      </figure>
 
       <section>
         <h2>My role</h2>
-        <p>I ran this as product owner and delivery lead, with an AI coding assistant (Claude Code) as the engineer. I split the work into phases with clear gates. Each ticket had a goal, files in scope, constraints and acceptance tests. I reviewed every plan before approving it and every diff before committing it. When there was something I didn't understand, I researched or asked a separate AI chat to explain it. The aim was to learn, not just letting AI develop.</p>
-        <p>Licensing, security, privacy, hosting and release timing were my decisions, and I recorded the reasoning for each. I also ran the release: setting up hosting, uploading game data and deploying each version, tagged in Git so it links to its exact source code.</p>
+        <p>I ran this as product owner and delivery lead, with an AI coding assistant (Claude Code) as the engineer. I split the work into phases with clear gates. Each ticket had a goal, files in scope, constraints and acceptance tests. I reviewed every plan before approving it and every diff before committing it. When there was something I didn't understand, I researched it or asked a separate AI chat to explain it. The aim was to learn, not just to let the AI do the development.</p>
+        <p>Licensing, security, privacy, hosting and release timing were my decisions, and I recorded the reasoning for each. I also ran the release: setting up hosting, uploading game data and deploying each version, with every version tagged in Git so it links to its exact source code.</p>
       </section>
 
-              <aside class="callout">
-          <p>Using Fable 5.2 to instruct agents using less powerful models to complete development work reduced costs by around 50% with no visible drop in quality </p>
-        </aside>
+      <aside class="callout">
+        <p>Using Fable 5.2 to direct agents running less powerful models cut development costs by around 50%, with no visible drop in quality.</p>
+      </aside>
 
       <section>
         <h2>What I built</h2>
-        <p>A working version of Red Alert built from open-source Vanilla Conquer engine, compiled to WebAssembly with Emscripten</p>
+        <p>A working version of Red Alert, built from the open-source Vanilla Conquer engine and compiled to WebAssembly with Emscripten.</p>
         <dl class="highlights">
-        <dt>Skirmish & private multiplayer</dt>
-        <dd>Play against the AI in a one off battle, or play against friends in a private room from a shared link. Browser connections (WebSockets) replaced the games single networking interface. </dd>
-        <dt>94% smaller download</dt>
-        <dd>Game data reduced from 480Mb to 28Mb skirmish only pack.</dd>      
-        <dt>No freezing</dt>
-        <dd>Emscripten’s Asyncify feature makes the game’s waits hand control back to the browser. Switching tabs, resizing or opening developer tools no longer freezes the game.</dd>
-        <dt>Security and privacy</dt>
-        <dd>Strict Content Security Policy, a relay that only accepts the real site and limits connections and message sizes, and cookieless analytics that store no personal data.</dd>
-        <dt>Small footprint</dt>
-        <dd>Changes kept to a minimum with only 15 file changes and 798 lines added</dd>
-      </dl>  
-        </ul>
+          <dt>Skirmish and private multiplayer</dt>
+          <dd>Play against the AI in a one-off battle, or against friends in a private room from a shared link. Browser connections (WebSockets) replaced the game's single networking interface.</dd>
+          <dt>94% smaller download</dt>
+          <dd>Game data reduced from 480 MB to a 28 MB skirmish-only pack.</dd>
+          <dt>No freezing</dt>
+          <dd>Emscripten's Asyncify feature makes the game's waits hand control back to the browser. Switching tabs, resizing the window or opening developer tools no longer freezes the game.</dd>
+          <dt>Security and privacy</dt>
+          <dd>A strict Content Security Policy; a relay that only accepts connections from the real site and limits connections and message sizes; and cookieless analytics that store no personal data.</dd>
+          <dt>Small footprint</dt>
+          <dd>Changes to the engine kept to a minimum: 15 files changed and 798 lines added.</dd>
+        </dl>
+      </section>
 
-<figure class="project-figure">
-  <img
-    src="/images/classic-rts-multiplayer-rooms.webp"
-    alt="Private multiplayer rooms"
-    width="1200"
-    height="675"
-    loading="lazy">
-  <figcaption>Private multiplayer rooms</figcaption>
-</figure>
-
+      <figure class="project-figure">
+        <img
+          src="/images/classic-rts-multiplayer-rooms.webp"
+          alt="Lobby screen for creating and joining private multiplayer rooms"
+          width="1200"
+          height="675"
+          loading="lazy">
+        <figcaption>Private multiplayer rooms</figcaption>
+      </figure>
 
       <section>
-        <h2>Where review matted</h2>
+        <h2>Where review mattered</h2>
         <dl class="highlights">
           <dt>Choosing the project</dt>
           <dd>I rejected my first idea, Red Alert 2, because it failed on feasibility, licensing and verifiability.</dd>
           <dt>A 1996 bug</dt>
-          <dd>A game crashing bug was discovered when testing. This was identified as a result of a unit being used after being destroyed by an exploding crate. A two line fix was applied with no reoccurrences</dd>
+          <dd>Testing uncovered a crash in the original 1996 code: the game kept using a unit after an exploding crate had destroyed it. A two-line fix resolved it, with no recurrences since.</dd>
           <dt>Security gap</dt>
-          <dd>Reviewing the relay's deployment plan the AI flagged that the per-address limit trusted a fakeable. I made the fix a condition of approval</dd>
+          <dd>While reviewing the relay's deployment plan, the AI flagged that the per-address limit trusted a header that could be faked. I made the fix a condition of approval.</dd>
         </dl>
       </section>
 
-
       <figure class="project-figure">
-  <img
-    src="/images/Classic-rts-game1.webp"
-    alt="Skirmish playing in Browser"
-    width="1200"
-    height="675"
-    loading="lazy">
-  <figcaption>Skirmish against AI</figcaption>
-</figure>
-      
-      </section>
+        <img
+          src="/images/classic-rts-game1.webp"
+          alt="Skirmish against the AI playing in a browser"
+          width="1200"
+          height="675"
+          loading="lazy">
+        <figcaption>Skirmish against the AI</figcaption>
+      </figure>
+
       <section>
         <h2>Outcome</h2>
-        <!-- Measured results where you can: numbers, before and after, time saved. -->
         <dl class="highlights">
-          <dt>Publicly playable</dt>
-          <dd>Skirmish and private multiplayer at classic-rts.pages.dev.</dd>
           <dt>Ahead of plan</dt>
-          <dd>Intial plan outlined for 15 weeks. First release within six days of project start</dd>
+          <dd>The initial plan allowed 15 weeks; the first release went live within six days of the project starting.</dd>
+          <dt>Publicly playable</dt>
+          <dd>Skirmish and private multiplayer at <a href="https://classic-rts.pages.dev/">classic-rts.pages.dev</a>.</dd>
           <dt>Tested</dt>
           <dd>48 automated relay tests passing at release, plus browser checks of every security policy.</dd>
           <dt>A complete audit trail</dt>
           <dd>Every phase recorded in commits, tags, a changelog and session notes, including what the AI got wrong and how it was caught.</dd>
-          <dt>Troubleshooting</dt>
-          <dd>Some instances resulted in the game crashing after deployment of MCV and remaining frozen until connection dropped. This was identified as an issue with the relay server being classified as a trial account. This caused server to shut down after around five active minutes.</dd>
-          </dl>
+          <dt>Troubleshooting after launch</dt>
+          <dd>In some multiplayer games, the game froze after a player deployed their MCV (the vehicle that builds a base) and stayed frozen until the connection dropped. The cause was the relay server's hosting account being on a trial tier, which shut the server down after around five minutes of activity.</dd>
+        </dl>
       </section>
 
-   <figure class="project-figure">
-  <img
-    src="/images/classic-rts-multiplayer-battle.webp"
-    alt="Multiplayer game showing a battle between two players"
-    width="1200"
-    height="675"
-    loading="lazy">
-  <figcaption>Multiplayer in action</figcaption>
-</figure>
-
+      <figure class="project-figure">
+        <img
+          src="/images/classic-rts-multiplayer-battle.webp"
+          alt="Multiplayer game showing a battle between two players"
+          width="1200"
+          height="675"
+          loading="lazy">
+        <figcaption>Multiplayer in action</figcaption>
+      </figure>
 
       <section>
         <h2>What I learned</h2>
@@ -175,19 +155,18 @@
           <dt>Responsible open source</dt>
           <dd>GPL obligations, keeping copyrighted assets out of public code, trademark limits, privacy by design, and the etiquette of contributing upstream.</dd>
           <dt>Agentic AI</dt>
-          <d>Understanding when and how to use more powerful models and how to instruct to limit token spend.</d>
+          <dd>When to use more powerful models, and how to write instructions that keep token spend down.</dd>
         </dl>
       </section>
 
       <section>
         <h2>Next steps</h2>
         <ul>
-          <li>Monitoring usage and spend</li>
-          <li>Explore interest and feasibility for adding single player campaigns </li>
+          <li>Monitor usage and spend.</li>
+          <li>Explore interest in, and the feasibility of, adding the single-player campaigns.</li>
         </ul>
       </section>
 
-      <!-- EXAMPLE: links to the code or the original project -->
       <aside class="callout">
         <p><a href="https://github.com/Mikem9693/Vanilla-Conquer">See the code on GitHub</a></p>
       </aside>
