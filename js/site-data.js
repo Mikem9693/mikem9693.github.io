@@ -53,15 +53,10 @@ const PROJECTS = [
     summary: "Keeping up to date records with minimal manual intervention"
   },
 
-
-  /* Pi-hole wasn't in your menu, so it's switched off here.
-     When the page fixes are done, delete the slash-star line above
-     this entry and the star-slash line below it.
-  {
-    title: "Pi-hole Network-Wide Ad Blocker",
+    {
+    title: "Pi-hole: Network-Wide Ad Blocker",
     url: "/projects/pi-hole.html",
-    tags: "Raspberry Pi · Networking",           // TODO: check these tags
-    summary: "TODO: one line on what it is and why it matters."
+    tags: "Raspberry Pi · Networking",
+    summary: "Blocking ads and trackers for every device on my home network."
   },
-  */
 ];
