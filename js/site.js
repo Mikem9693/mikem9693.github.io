@@ -16,6 +16,11 @@
 // How many of the newest posts appear in the "My Thoughts" drop-down.
 const MENU_POST_COUNT = 3;
 
+// Where page views are counted, and the only address that is counted
+// (so testing on localhost never shows up in the figures).
+const GOATCOUNTER_URL = "https://mikem9693.goatcounter.com/count";
+const LIVE_HOST = "mikem9693.github.io";
+
 
 /* ---------- Helpers ---------- */
 
@@ -112,11 +117,33 @@ function buildProjectList() {
 }
 
 
+/* ---------- Visit counting ---------- */
+
+function countPageView() {
+  if (location.hostname !== LIVE_HOST) return;
+
+  // If a page loads this file twice by mistake, still count it once.
+  if (window.pageViewCounted) return;
+  window.pageViewCounted = true;
+
+  const params = new URLSearchParams({
+    p: location.pathname,                     // which page
+    t: document.title,                        // its title, for a readable dashboard
+    r: document.referrer,                     // where the visitor came from
+    rnd: Math.random().toString(36).slice(2)  // stops browsers reusing a cached count
+  });
+
+  new Image().src = `${GOATCOUNTER_URL}?${params}`;
+}
+
+
 /* ---------- Run ---------- */
 
 // The header placeholder sits just above this script, so it already
 // exists: build it straight away so the page never appears without it.
 buildHeader();
+
+countPageView();
 
 // The lists sit further down the page and haven't been read by the
 // browser yet, so wait until the whole page has loaded.
